@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Gartner Reviews Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Reviews",
+            "type": "string",
+            "description": "Dataset containing scraped Gartner B2B software reviews",
+            "template": "default"
+        }
+    }
+}

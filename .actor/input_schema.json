@@ -1,0 +1,33 @@
+{
+    "title": "Gartner Reviews Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Gartner Peer Insights product review URLs.",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.gartner.com/reviews/market/crm-customer-engagement-center/vendor/salesforce"}],
+            "prefill": [{"url": "https://www.gartner.com/reviews/market/crm-customer-engagement-center/vendor/salesforce"}]
+        },
+        "maxItems": {
+            "title": "Max Reviews",
+            "type": "integer",
+            "description": "Maximum number of reviews to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Residential proxies (US/EU) strongly recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

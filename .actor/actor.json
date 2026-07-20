@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "gartner-reviews-scraper",
+    "title": "Gartner Reviews Scraper",
+    "description": "Scrape Gartner Peer Insights to extract verified B2B software reviews, sentiment analysis (pros/cons), and enterprise demographics.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Gartner Reviews Scraper: Extract B2B Software Sentiment",
+    "seoDescription": "Scrape Gartner Peer Insights for enterprise software reviews. Extract reviewer roles, company sizes, pros/cons, and ratings for B2B competitor analysis.",
+    "categories": ["BUSINESS", "DATA_EXTRACTION", "MARKETING"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "review-extracted",
+            "pricePerEvent": 0.005,
+            "description": "Charged per verified B2B review extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Reviews",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["reviewerRole", "rating", "headline", "pros", "cons"]
+                    }
+                }
+            }
+        }
+    }
+}
